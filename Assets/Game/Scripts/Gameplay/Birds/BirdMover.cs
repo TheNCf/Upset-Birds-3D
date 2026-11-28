@@ -29,5 +29,10 @@ namespace Game.Scripts.Gameplay.Birds
             _view.Collider.enabled = true;
             _view.transform.parent = null;
         }
+
+        public void Launch(Vector3 force)
+        {
+            _view.Rigidbody.velocity = force * 20;
+        }
     }
 }

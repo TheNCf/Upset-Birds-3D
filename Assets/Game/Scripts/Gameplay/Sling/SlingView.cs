@@ -1,6 +1,7 @@
 using System;
 using Game.Scripts.Gameplay.Interaction;
 using UnityEngine;
+using Zenject;
 
 namespace Game.Scripts.Gameplay.Sling
 {
@@ -15,10 +16,11 @@ namespace Game.Scripts.Gameplay.Sling
         
         public IPickableMover Mover { get; private set; }
 
-        private void Awake()
+        [Inject]
+        public void Construct(SignalBus signalBus)
         {
-            Mover = new SlingMover(this);
-            _birdHolder = new BirdHolder(this);
+            Mover = new SlingMover(this, signalBus);
+            _birdHolder = new BirdHolder(this, signalBus);
         }
 
         private void OnTriggerEnter(Collider other)

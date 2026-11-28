@@ -17,6 +17,9 @@ namespace Game.Scripts.Gameplay
 
         public override void InstallBindings()
         {
+            SignalBusInstaller.Install(Container);
+            Container.DeclareSignal<BirdLaunchSignal>();
+            
             BindPlayerCharacterView();
             BindSlingView();
             BindBirdSpawnerView();

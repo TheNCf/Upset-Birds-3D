@@ -8,15 +8,18 @@ namespace Game.Scripts.Gameplay.Sling
     public class BirdHolder
     {
         private SlingView _slingView;
+        private SignalBus _signalBus;
 
-        private IPickableMover _holdedBird;
-        private IPickableMover _lastBird;
+        private BirdMover _holdedBird;
+        private BirdMover _lastBird;
 
-        public BirdHolder(SlingView slingView)
+        public BirdHolder(SlingView slingView, SignalBus signalBus)
         {
             _slingView = slingView;
+            _signalBus = signalBus;
 
             _slingView.ColliderTriggered += OnColliderTriggered;
+            _signalBus.Subscribe<BirdLaunchSignal>(LaunchBird);
         }
 
         private void OnColliderTriggered(Collider other)
@@ -31,9 +34,16 @@ namespace Game.Scripts.Gameplay.Sling
                 
                 _lastBird = _holdedBird;
                 _holdedBird?.Drop();
-                _holdedBird = bird.Mover;
-                _holdedBird.MoveTo(_slingView.BirdPlace);
+                _holdedBird = bird.Mover as BirdMover;
+                _holdedBird?.MoveTo(_slingView.BirdPlace);
             }
+        }
+
+        private void LaunchBird(BirdLaunchSignal signal)
+        {
+            _holdedBird?.Drop();
+            _lastBird = _holdedBird;
+            _holdedBird?.Launch(signal.Force);
         }
     }
 }
