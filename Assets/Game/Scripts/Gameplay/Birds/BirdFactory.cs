@@ -12,6 +12,7 @@ namespace Game.Scripts.Gameplay.Birds
             bird.transform.position = position;
             BirdView birdView = (BirdView)bird.AddComponent(typeof(BirdView));
             birdView.Rigidbody.mass = data.Mass;
+            birdView.Rigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             birdView.Collider.radius = data.ColliderRadius;
             birdView.gameObject.layer = LayerMaskToLayer(data.LayerMask);
             GameObject.Instantiate(data.Visuals, bird.transform);
